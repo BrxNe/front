@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  /* Phone floating animation */
+  @keyframes phone-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(-5deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+  }
+
+  @keyframes phone-glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 20px hsl(var(--primary) / 0.5));
+    }
+    50% {
+      filter: drop-shadow(0 0 40px hsl(var(--primary) / 0.8));
+    }
+  }
+
+  .phone-float {
+    animation: phone-float 3s ease-in-out infinite, phone-glow 2s ease-in-out infinite;
+  }
+
+  :root {
+    --background: 220 20% 15%;
+    --foreground: 220 15% 95%;
+
+    --card: 220 20% 18%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 220 20% 18%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 145 65% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 145 65% 42%;
+
+    --secondary: 220 20% 22%;
+    --secondary-foreground: 220 15% 95%;
+
+    --muted: 220 20% 22%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 145 70% 55%;
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 145 70% 47%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 25%;
+    --input: 220 20% 25%;
+    --ring: 145 65% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(145, 65%, 50%) 0%, hsl(160, 70%, 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(145, 70%, 55%) 0%, hsl(130, 65%, 50%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220, 20%, 15%) 0%, hsl(220, 20%, 18%) 100%);
+    
+    --shadow-sm: 0 2px 4px hsla(0, 0%, 0%, 0.3);
+    --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.4);
+    --shadow-lg: 0 12px 32px hsla(0, 0%, 0%, 0.5);
+    --shadow-glow: 0 0 24px hsla(145, 65%, 50%, 0.3);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 15% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 220 90% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 220 90% 68%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 220 15% 95%;
+
+    --muted: 220 20% 16%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 15 85% 65%;
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 15 85% 72%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 220 90% 60%;
+
+    --shadow-sm: 0 2px 4px hsla(0, 0%, 0%, 0.3);
+    --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.4);
+    --shadow-lg: 0 12px 32px hsla(0, 0%, 0%, 0.5);
+    --shadow-glow: 0 0 24px hsla(220, 90%, 60%, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
